@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Galactic Goods</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: radial-gradient(circle, #0b0f2b, #000);
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px;
+      background: #111;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+    }
+
+    header p {
+      color: #bbb;
+    }
+
+    .shop {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .item {
+      background: #1b1f3b;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 153, 255, 0.3);
+    }
+
+    .item h3 {
+      margin-top: 0;
+    }
+
+    .price {
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+
+    button {
+      background: #00aaff;
+      border: none;
+      color: black;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #33bbff;
+    }
+
+    .cart {
+      background: #111;
+      padding: 30px;
+      border-top: 2px solid #00aaff;
+    }
+
+    .cart h2 {
+      margin-top: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🚀 Galactic Goods</h1>
+  <p>Order the best space-themed gear in the universe</p>
+</header>
+
+<section class="shop">
+  <div class="item">
+    <h3>Moon Lamp</h3>
+    <p>Glow like the lunar surface</p>
+    <div class="price">$29.99</div>
+    <button onclick="addToCart('Moon Lamp', 29.99)">Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <h3>NASA Hoodie</h3>
+    <p>Comfort meets cosmic style</p>
+    <div class="price">$49.99</div>
+    <button onclick="addToCart('NASA Hoodie', 49.99)">Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <h3>Planet Desk Model</h3>
+    <p>A miniature solar system</p>
+    <div class="price">$39.99</div>
+    <button onclick="addToCart('Planet Desk Model', 39.99)">Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <h3>Astronaut Figure</h3>
+    <p>Explore space from your desk</p>
+    <div class="price">$19.99</div>
+    <button onclick="addToCart('Astronaut Figure', 19.99)">Add to Cart</button>
+  </div>
+</section>
+
+<section class="cart">
+  <h2>🛒 Your Cart</h2>
+  <ul id="cartItems"></ul>
+  <p id="total">Total: $0.00</p>
+</section>
+
+<footer>
+  © 2026 Galactic Goods · Powered by stardust ✨
+</footer>
+
+<script>
+  let cart = [];
+  let total = 0;
+
+  function addToCart(item, price) {
+    cart.push({ item, price });
+    total += price;
+    updateCart();
+  }
+
+  function updateCart() {
+    const cartList = document.getElementById("cartItems");
+    cartList.innerHTML = "";
+
+    cart.forEach(product => {
+      const li = document.createElement("li");
+      li.textContent = product.item + " - $" + product.price.toFixed(2);
+      cartList.appendChild(li);
+    });
+
+    document.getElementById("total").textContent =
+      "Total: $" + total.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
